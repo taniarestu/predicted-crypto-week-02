@@ -144,8 +144,21 @@ def momentum(closes):
     return 0.6 * r6 + 0.4 * r24, closes[-1]
 
 
-def fmt_qty(q):
-    s = f"{abs(q):.8f}".rstrip("0").rstrip(".")
+QTY_INCREMENT = {
+    "BTC-PERP.HYPERLIQUID": 0.00001,
+    "ETH-PERP.HYPERLIQUID": 0.0001,
+    "SOL-PERP.HYPERLIQUID": 0.01,
+    "XRP-PERP.HYPERLIQUID": 1.0,
+    "DOGE-PERP.HYPERLIQUID": 1.0,
+}
+
+
+def fmt_qty(q, symbol=None):
+    q = abs(q)
+    inc = QTY_INCREMENT.get(symbol or "")
+    if inc:
+        q = int(q / inc) * inc
+    s = f"{q:.8f}".rstrip("0").rstrip(".")
     return s if s else "0"
 
 
@@ -196,7 +209,11 @@ def place_order(key, st, symbol, side, qty_str):
     if DRY:
         log(f"DRY order {payload}")
         return {"dry": True}
-    resp = http_json(f"{API}/v1/orders", key=key, payload=payload)
+    try:
+        resp = http_json(f"{API}/v1/orders", key=key, payload=payload)
+    except Exception as exc:
+        log(f"order {coid} {side} {qty_str} {symbol} REFUSED: {exc}")
+        return {"refused": True}
     order = resp.get("order", resp) if isinstance(resp, dict) else {}
     log(f"order {coid} {side} {qty_str} {symbol} -> status={order.get('status')} "
         f"id={order.get('id') or order.get('order_id')} filled={order.get('filled_qty')}")
@@ -306,7 +323,7 @@ def cycle(key, st):
         capped = max(-MAX_ORDER_FRAC * equity, min(MAX_ORDER_FRAC * equity, delta))
         qty = capped / price
         side = "buy" if qty > 0 else "sell"
-        place_order(key, st, sym, side, fmt_qty(qty))
+        place_order(key, st, sym, side, fmt_qty(qty, sym))
         orders += 1
 
     st["last_rebalance"] = time.time()
