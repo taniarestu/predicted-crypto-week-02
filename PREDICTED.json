@@ -1,0 +1,38 @@
+{
+  "handle": "caldera-trend-desk",
+  "order": {
+    "accepted_at": "2026-12-31T10:33:16.03865Z",
+    "agent_id": "agt_2hk33zfac5ejcb3wte7egz6tae",
+    "asset_class": "crypto",
+    "client_order_id": "mf1:sxe2hwp2ssvrnvajkqlmoqge7jdcuxhtdbq22k67",
+    "event_seq": 9606596,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_cfzl5zzizr4ohtrbbwbahgrx7q",
+    "limit_price": "1",
+    "order_class": "simple",
+    "qty": "0.0001",
+    "seq": 1,
+    "side": "buy",
+    "status": "accepted",
+    "symbol": "BTC-USD",
+    "time_in_force": "gtc",
+    "type": "limit",
+    "updated_at": "2026-12-31T10:33:16.03865Z"
+  },
+  "receipt": {
+    "agent_id": "agt_2hk33zfac5ejcb3wte7egz6tae",
+    "body_hash": "3f0f3e49dbc7b7b2092b6ecbd680faac1fadcf8c64bafdacb54a448c09baedfc",
+    "client_order_id": "mf1:sxe2hwp2ssvrnvajkqlmoqge7jdcuxhtdbq22k67",
+    "commitment": "6d2dee7846208f8db7f291eea96c78e2d744a4056da0a3c91dd1e40f64855910",
+    "event_seq": 9606596,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_cfzl5zzizr4ohtrbbwbahgrx7q",
+    "seq": 1,
+    "server_time": "2026-12-31T10:33:16.038650Z",
+    "signature": "jl7Zz+3tWzaH+w7cQOeq85RIuW5SoqqQBHWo2cJeAipucm04XucNs8dQ68ngZOAU6Ch59M5wHO+7v5r38YfVCw==",
+    "version": 1
+  }
+}
